@@ -1647,8 +1647,8 @@ def _calc_reflectivity(dens, z, qz_range, w_dens, gradient_order, norm, qc):
             Re[i] = np.nan
             continue
         qzp = (qz ** 2 - qc ** 2) ** 0.5
-        Re[i] = np.trapz(DDens * np.cos((qz * qzp) ** 0.5 * z), z)
-        Im[i] = np.trapz(DDens * np.sin((qz * qzp) ** 0.5 * z), z)
+        Re[i] = np.trapezoid(DDens * np.cos((qz * qzp) ** 0.5 * z), z)
+        Im[i] = np.trapezoid(DDens * np.sin((qz * qzp) ** 0.5 * z), z)
         cq[i] = abs((qz - qzp) / (qz + qzp))
 
     Re /= w_dens
